@@ -16,10 +16,6 @@ export interface ProductConfig {
         LED: number;
     };
     currency: string;
-    paymentLinks?: {
-        noLED: string;
-        LED: string;
-    };
 }
 
 export const productColors: ColorOption[] = [
@@ -80,8 +76,4 @@ export const productConfig: ProductConfig = {
         LED: 49.99
     },
     currency: 'PLN',
-    paymentLinks: {
-        noLED: "https://buy.stripe.com/test_noLED", // PLACEHOLDER: Replace with your actual Stripe Payment Link for Standard version
-        LED: "https://buy.stripe.com/test_LED"       // PLACEHOLDER: Replace with your actual Stripe Payment Link for LED version
-    }
 };

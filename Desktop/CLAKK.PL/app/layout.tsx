@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import PromoBanner from "@/components/PromoBanner";
+import Providers from "@/components/Providers";
+import PixelEvents from "@/components/analytics/PixelEvents";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://clakk.pl"),
     title: "CLAKK - Brelok Antystres & Focus",
     description: "Twój odstresowujący gadżet. Relaksujący dźwięk ASMR, świecące diody RGB LED i Blue Switches.",
     keywords: "clakk, fidget, mechaniczny brelok, ASMR, blue switches, LED, stress relief, gadżet",
@@ -30,8 +33,11 @@ export default function RootLayout({
     return (
         <html lang="pl">
             <body className={inter.className}>
-                <PromoBanner />
-                {children}
+                <Providers>
+                    <PixelEvents />
+                    <PromoBanner />
+                    {children}
+                </Providers>
             </body>
         </html>
     );

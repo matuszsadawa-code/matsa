@@ -6,10 +6,13 @@ import { Zap, ShoppingCart, Menu, X } from "lucide-react";
 import Button from "./ui/Button";
 import { cn } from "@/lib/utils";
 import { PrimaryLogo } from "./Logo";
+import { useCart } from "@/lib/context/CartContext";
+import { scrollToSection } from "@/lib/utils/navigation";
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const { toggleCart, cartCount } = useCart();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -33,7 +36,7 @@ export default function Navbar() {
 
     const navLinks = [
         { href: "#features", label: "O Produkcie" },
-        { href: "#pricing", label: "Ceny" },
+        { href: "#product", label: "Ceny" },
         { href: "#reviews", label: "Opinie" },
         { href: "#faq", label: "FAQ" },
     ];
@@ -70,8 +73,12 @@ export default function Navbar() {
                                 <motion.a
                                     key={link.href}
                                     href={link.href}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        scrollToSection(link.href.substring(1));
+                                    }}
                                     whileHover={{ y: -2 }}
-                                    className="relative text-white/70 hover:text-white transition-colors font-medium group"
+                                    className="relative text-white/70 hover:text-white transition-colors font-medium group cursor-pointer"
                                 >
                                     {link.label}
                                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon-blue to-neon-purple group-hover:w-full transition-all duration-300" />
@@ -81,15 +88,6 @@ export default function Navbar() {
 
                         {/* CTA Buttons */}
                         <div className="flex items-center gap-3">
-                            {/* Cart icon - optional */}
-                            <motion.button
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.9 }}
-                                className="hidden md:flex w-10 h-10 rounded-xl glass items-center justify-center text-white/70 hover:text-neon-blue transition-colors"
-                            >
-                                <ShoppingCart className="w-5 h-5" />
-                            </motion.button>
-
                             <Button size="sm" className="hidden md:flex shadow-glow-sm">
                                 Kup Teraz
                             </Button>
@@ -152,8 +150,12 @@ export default function Navbar() {
                                 initial={{ opacity: 0, x: 20 }}
                                 animate={{ opacity: mobileMenuOpen ? 1 : 0, x: mobileMenuOpen ? 0 : 20 }}
                                 transition={{ delay: index * 0.1 }}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="px-4 py-3 rounded-xl text-white/80 hover:text-white hover:bg-white/5 transition-colors font-medium"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    scrollToSection(link.href.substring(1));
+                                    setMobileMenuOpen(false);
+                                }}
+                                className="px-4 py-3 rounded-xl text-white/80 hover:text-white hover:bg-white/5 transition-colors font-medium cursor-pointer"
                             >
                                 {link.label}
                             </motion.a>

@@ -3,14 +3,13 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
-import { Heart, Zap, Brain, TrendingUp, Menu, X, Sparkles, Play } from "lucide-react";
+import { Heart, Zap, Brain, TrendingUp, Menu, X, Sparkles } from "lucide-react";
 import ProductShowcase from "./ProductShowcase";
 import ContentStack from "./ContentStack";
 import ScrollIndicator from "./ScrollIndicator";
 import { cn } from "@/lib/utils";
 import Magnetic from "../ui/Magnetic";
 import { useParallax } from "@/lib/hooks/useParallax";
-import VideoModal from "../ui/VideoModal";
 
 const benefits = [
     {
@@ -50,7 +49,6 @@ const benefits = [
 export default function Hero() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const [videoModalOpen, setVideoModalOpen] = useState(false);
     const { scrollYProgress } = useScroll();
     const sectionRef = useRef<HTMLElement>(null);
 
@@ -68,19 +66,20 @@ export default function Hero() {
     }, []);
 
     return (
-        <section ref={sectionRef} className="relative w-full min-h-[100dvh] overflow-x-hidden overflow-y-visible flex flex-col pt-11">
+        <section ref={sectionRef} className="relative w-full min-h-[100dvh] overflow-x-hidden overflow-y-visible flex flex-col pt-8 sm:pt-11">
 
             {/* Background Video Layer */}
             <div className="absolute inset-0 z-0 overflow-hidden">
-                {/* Video element - wymaga pliku /public/videos/hero-bg.mp4 lub .webm */}
-                {/* Dynamic Gradient Background instead of missing video */}
-                <div
-                    className="absolute inset-0 w-full h-full opacity-[0.15]"
-                    style={{
-                        background: 'radial-gradient(circle at 50% 50%, rgba(76, 29, 149, 0.4) 0%, transparent 60%)',
-                        filter: 'blur(100px)',
-                    }}
-                />
+
+                <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="absolute inset-0 w-full h-full object-cover opacity-30"
+                >
+                    <source src="/images/555555550o0n969o5556o4659867o2q3_6d1562e90f03422dbcf6c25ae78cea34_0_4.mp4" type="video/mp4" />
+                </video>
 
                 {/* Gradient overlay to blend video with background */}
                 <div className="absolute inset-0 bg-gradient-to-b from-[#050816]/60 via-[#0A0E27]/40 to-[#0A0E27]/80" />
@@ -169,22 +168,7 @@ export default function Hero() {
                                     </NavLink>
                                 </div>
 
-                                {/* Mini Cart Icon */}
-                                <motion.button
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    className="relative p-2 mr-2 text-white/80 hover:text-white transition-colors"
-                                >
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <circle cx="8" cy="21" r="1" />
-                                        <circle cx="19" cy="21" r="1" />
-                                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-                                    </svg>
-                                    {/* Badge */}
-                                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-neon-rose rounded-full flex items-center justify-center text-[10px] font-bold text-white animate-pulse">
-                                        2
-                                    </span>
-                                </motion.button>
+
 
                                 {/* CTA Button - Premium with Magnetic Effect */}
                                 <Magnetic strength={0.3}>
@@ -268,8 +252,8 @@ export default function Hero() {
             </div>
 
             {/* Main Content */}
-            <div className="relative z-10 flex-grow flex items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-                <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div className="relative z-10 flex-grow flex items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 sm:pb-8">
+                <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center">
 
                     {/* Content Column - 5 cols - avec Parallax */}
                     <motion.div
@@ -284,45 +268,6 @@ export default function Hero() {
 
                     {/* Product Column - 7 cols */}
                     <div className="order-2 lg:order-2 lg:col-span-7 flex flex-col items-center">
-
-                        {/* Video CTA - Floating above product - CLOSER */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            style={{ y: yProduct }} // Synced parallax
-                            transition={{ delay: 0.4 }}
-                            className="relative z-20 -mb-6" // Negative margin to push down closer to product
-                        >
-                            <motion.button
-                                onClick={() => setVideoModalOpen(true)}
-                                whileHover={{ scale: 1.05, y: -2 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="group relative px-6 py-3 rounded-2xl bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-xl border border-white/20 hover:border-neon-blue/50 transition-all duration-300 shadow-lg hover:shadow-neon-blue/20"
-                            >
-                                {/* Glow effect */}
-                                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-neon-blue/0 via-neon-blue/10 to-neon-purple/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl" />
-
-                                <div className="relative flex items-center gap-3">
-                                    {/* Play icon with pulse animation */}
-                                    <motion.div
-                                        animate={{ scale: [1, 1.1, 1] }}
-                                        transition={{ duration: 2, repeat: Infinity }}
-                                        className="w-10 h-10 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center shadow-lg shadow-neon-blue/30"
-                                    >
-                                        <Play className="w-5 h-5 text-white fill-white ml-0.5" />
-                                    </motion.div>
-
-                                    <div className="text-left">
-                                        <div className="text-white font-bold text-sm md:text-base">
-                                            Zobacz Wideo
-                                        </div>
-                                        <div className="text-white/60 text-xs">
-                                            Jak działa CLAKK
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.button>
-                        </motion.div>
 
                         {/* Product - Positioned higher - avec Parallax */}
                         <motion.div
@@ -341,7 +286,7 @@ export default function Hero() {
                             animate={{ opacity: 1, y: 0 }}
                             style={{ y: yProduct }} // Synced parallax with product to stay close
                             transition={{ delay: 0.5, duration: 0.6 }}
-                            className="w-full max-w-md -mt-12 relative z-20" // Negative margin to pull up
+                            className="w-full max-w-md -mt-6 sm:-mt-12 relative z-20" // Negative margin to pull up
                         >
                             <div className="relative p-0.5 rounded-2xl bg-gradient-to-r from-white/10 via-white/5 to-white/10">
                                 {/* Animated border glow */}
@@ -381,14 +326,6 @@ export default function Hero() {
 
             {/* Bottom fade */}
             <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#0A0E27] to-transparent pointer-events-none" />
-
-            {/* Video Modal */}
-            <VideoModal
-                isOpen={videoModalOpen}
-                onClose={() => setVideoModalOpen(false)}
-                videoUrl="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
-                title="CLAKK - Mechaniczny Brelok Antystresowy"
-            />
         </section>
     );
 }

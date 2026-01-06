@@ -10,7 +10,7 @@ import Reviews from "@/components/Reviews";
 import HowItWorks from "@/components/HowItWorks";
 import Footer from "@/components/Footer";
 import SocialProofWidget from "@/components/SocialProofWidget";
-import WhatsAppWidget from "@/components/WhatsAppWidget";
+import CartWidget from "@/components/CartWidget";
 // import ExitIntentPopup from "@/components/ExitIntentPopup"; // Removed
 import MobileStickyBuyButton from "@/components/MobileStickyBuyButton";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -124,7 +124,7 @@ export default function Home() {
 
             {/* Widgets - Outside main for proper fixed positioning */}
             <SocialProofWidget />
-            <WhatsAppWidget />
+            <CartWidget />
             {/* ExitIntentPopup Removed */}
             <SpinWheel />
             <MobileStickyBuyButton />

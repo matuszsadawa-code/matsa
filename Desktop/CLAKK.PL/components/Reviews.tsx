@@ -276,7 +276,7 @@ export default function Reviews() {
     const displayedReviews = showAll ? filteredReviews : filteredReviews.slice(0, 6);
 
     return (
-        <section className="relative py-20 px-4 overflow-hidden">
+        <section id="reviews" className="relative py-20 px-4 overflow-hidden">
             <div className="relative max-w-7xl mx-auto">
                 {/* Section Header */}
                 <motion.div

@@ -493,3 +493,22 @@ section {
   margin: 0 auto;
   max-width: 80%;
 }
+
+/* ========================================
+   MOBILE HERO SCALING
+   ======================================== */
+
+/* Scale down hero product on mobile */
+@media (max-width: 640px) {
+
+  /* Scale down product showcase */
+  .perspective-\[1000px\] {
+    transform: scale(0.75);
+    transform-origin: center;
+  }
+
+  /* Benefit cards responsive scaling */
+  .grid.grid-cols-4 {
+    gap: 0.25rem !important;
+  }
+}
