@@ -49,6 +49,7 @@ const benefits = [
 export default function Hero() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [videoLoaded, setVideoLoaded] = useState(false);
     const { scrollYProgress } = useScroll();
     const sectionRef = useRef<HTMLElement>(null);
 
@@ -62,7 +63,25 @@ export default function Hero() {
             setScrolled(window.scrollY > 20);
         };
         window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
+
+        // Lazy load video only when component is in view
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    setVideoLoaded(true);
+                }
+            },
+            { threshold: 0.1 }
+        );
+
+        if (sectionRef.current) {
+            observer.observe(sectionRef.current);
+        }
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            observer.disconnect();
+        };
     }, []);
 
     return (
@@ -71,15 +90,17 @@ export default function Hero() {
             {/* Background Video Layer */}
             <div className="absolute inset-0 z-0 overflow-hidden">
 
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="absolute inset-0 w-full h-full object-cover opacity-30"
-                >
-                    <source src="/images/555555550o0n969o5556o4659867o2q3_6d1562e90f03422dbcf6c25ae78cea34_0_4.mp4" type="video/mp4" />
-                </video>
+                {videoLoaded && (
+                    <video
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover opacity-30"
+                    >
+                        <source src="/images/555555550o0n969o5556o4659867o2q3_6d1562e90f03422dbcf6c25ae78cea34_0_4.mp4" type="video/mp4" />
+                    </video>
+                )}
 
                 {/* Gradient overlay to blend video with background */}
                 <div className="absolute inset-0 bg-gradient-to-b from-[#050816]/60 via-[#0A0E27]/40 to-[#0A0E27]/80" />

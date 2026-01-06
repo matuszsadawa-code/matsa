@@ -2,24 +2,27 @@
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Hero from "@/components/HeroSection";
 import ProblemSolution from "@/components/ProblemSolution";
-import Features from "@/components/Features";
 import ProductSelection from "@/components/ProductSelection";
-import Reviews from "@/components/Reviews";
-import HowItWorks from "@/components/HowItWorks";
 import Footer from "@/components/Footer";
-import SocialProofWidget from "@/components/SocialProofWidget";
 import CartWidget from "@/components/CartWidget";
-// import ExitIntentPopup from "@/components/ExitIntentPopup"; // Removed
 import MobileStickyBuyButton from "@/components/MobileStickyBuyButton";
-import LoadingScreen from "@/components/LoadingScreen";
-import SpinWheel from "@/components/SpinWheel";
 import CookieConsent from "@/components/CookieConsent";
-import VideoSection from "@/components/VideoSection";
-import FAQ from "@/components/FAQ";
 
-// Firefly particle component - Enhanced
+// Lazy load below-the-fold components
+const Features = dynamic(() => import("@/components/Features"), { ssr: false });
+const VideoSection = dynamic(() => import("@/components/VideoSection"), { ssr: false });
+const Reviews = dynamic(() => import("@/components/Reviews"), { ssr: false });
+const HowItWorks = dynamic(() => import("@/components/HowItWorks"), { ssr: false });
+const FAQ = dynamic(() => import("@/components/FAQ"), { ssr: false });
+
+// Lazy load non-critical widgets
+const SocialProofWidget = dynamic(() => import("@/components/SocialProofWidget"), { ssr: false });
+const SpinWheel = dynamic(() => import("@/components/SpinWheel"), { ssr: false });
+
+// Firefly particle component - OPTIMIZED
 function Firefly({ delay, duration, left, top, size, color }: {
     delay: number;
     duration: number;
@@ -38,10 +41,9 @@ function Firefly({ delay, duration, left, top, size, color }: {
                 height: size,
                 background: `radial-gradient(circle, ${color} 0%, transparent 70%)`,
                 willChange: 'transform, opacity',
-                boxShadow: `0 0 ${size * 2}px ${color}`,
             }}
             animate={{
-                opacity: [0, 1, 0.8, 1, 0],
+                opacity: [0, 0.8, 0.6, 0.8, 0],
                 y: [0, -80, -120],
                 x: [-10, 10, -5, 15, 0],
             }}
@@ -49,15 +51,16 @@ function Firefly({ delay, duration, left, top, size, color }: {
                 duration,
                 delay,
                 repeat: Infinity,
-                ease: "easeInOut",
+                ease: "linear", // Changed from easeInOut for better performance
+                repeatType: "loop"
             }}
         />
     );
 }
 
-// Function to generate fireflies array
+// Function to generate fireflies array - OPTIMIZED (reduced from 35 to 15)
 function generateFireflies() {
-    return Array.from({ length: 35 }, (_, i) => ({
+    return Array.from({ length: 15 }, (_, i) => ({
         id: i,
         delay: Math.random() * 15,
         duration: 8 + Math.random() * 10,
@@ -79,33 +82,42 @@ function generateFireflies() {
 export default function Home() {
     // Generate fireflies only on client side to avoid hydration mismatch
     const [fireflies, setFireflies] = useState<ReturnType<typeof generateFireflies>>([]);
+    const [shouldReduceMotion, setShouldReduceMotion] = useState(false);
 
     useEffect(() => {
-        setFireflies(generateFireflies());
+        // Check for reduced motion preference
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        setShouldReduceMotion(mediaQuery.matches);
+
+        // Only generate fireflies if user doesn't prefer reduced motion
+        if (!mediaQuery.matches) {
+            setFireflies(generateFireflies());
+        }
     }, []);
     return (
         <>
-            <LoadingScreen />
             <main className="min-h-screen relative overflow-x-hidden">
                 {/* Global Background - Optimized for performance */}
                 <div className="fixed inset-0 pointer-events-none z-0 gpu-accelerated">
                     {/* Base gradient */}
                     <div className="absolute inset-0 bg-gradient-to-b from-[#050816] via-[#0A0E27] to-[#1a1f3a]" />
 
-                    {/* Mesh Gradients - Enhanced for depth */}
-                    <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-neon-blue/20 rounded-full blur-[120px] opacity-30 animate-pulse-slow" />
-                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-neon-purple/20 rounded-full blur-[120px] opacity-30 animate-pulse-slow" style={{ animationDelay: '2s' }} />
-                    <div className="absolute top-[40%] left-[30%] w-[40%] h-[40%] bg-neon-rose/10 rounded-full blur-[150px] opacity-20 animate-pulse-slow" style={{ animationDelay: '4s' }} />
+                    {/* Mesh Gradients - Optimized blur for performance */}
+                    <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-neon-blue/15 rounded-full blur-[80px] opacity-25 animate-pulse-slow" />
+                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-neon-purple/15 rounded-full blur-[80px] opacity-25 animate-pulse-slow" style={{ animationDelay: '2s' }} />
+                    <div className="absolute top-[40%] left-[30%] w-[40%] h-[40%] bg-neon-rose/8 rounded-full blur-[100px] opacity-15 animate-pulse-slow" style={{ animationDelay: '4s' }} />
 
                     {/* Overlay Texture */}
                     <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] mix-blend-overlay" />
 
-                    {/* Fireflies Layer */}
-                    <div className="absolute inset-0 z-10">
-                        {fireflies.map((firefly) => (
-                            <Firefly key={firefly.id} {...firefly} />
-                        ))}
-                    </div>
+                    {/* Fireflies Layer - Only if motion not reduced */}
+                    {!shouldReduceMotion && (
+                        <div className="absolute inset-0 z-10">
+                            {fireflies.map((firefly) => (
+                                <Firefly key={firefly.id} {...firefly} />
+                            ))}
+                        </div>
+                    )}
                 </div>
 
                 {/* Content Container */}
